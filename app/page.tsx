@@ -1,65 +1,131 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="relative min-h-screen overflow-hidden bg-background">
+      {/* Background glow blobs */}
+      <div className="pointer-events-none fixed inset-0 z-0">
+        <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-primary-container opacity-20 blur-[120px]" />
+        <div className="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-secondary-container opacity-20 blur-[120px]" />
+      </div>
+
+      {/* Nav */}
+      <nav className="relative z-10 flex items-center justify-between px-8 py-5 border-b border-outline-variant/40">
+        <span className="text-xl font-bold gradient-text">StackPulse</span>
+        <div className="hidden md:flex items-center gap-8 text-body-sm text-on-surface-variant">
+          <a href="#features" className="hover:text-on-surface transition-colors">Features</a>
+          <a href="#solutions" className="hover:text-on-surface transition-colors">Solutions</a>
+          <a href="#pricing" className="hover:text-on-surface transition-colors">Pricing</a>
+          <a href="#docs" className="hover:text-on-surface transition-colors">Docs</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="flex items-center gap-3">
+          <button className="text-body-sm text-on-surface-variant hover:text-on-surface transition-colors px-4 py-2">
+            Log In
+          </button>
+          <Link
+            href="/setup"
+            className="gradient-btn rounded-full px-5 py-2 text-body-sm font-semibold text-white"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Get Started
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <main className="relative z-10 flex flex-col items-center justify-center px-6 pt-24 pb-16 text-center">
+        {/* Badge */}
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-outline-variant/60 bg-surface-container/60 px-4 py-1.5">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-tertiary opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-tertiary" />
+          </span>
+          <span className="text-label-caps text-tertiary font-semibold tracking-widest">V1.4 ENGINE NOW LIVE</span>
+        </div>
+
+        <h1 className="mb-4 text-6xl font-extrabold tracking-tight text-on-surface md:text-8xl">
+          StackPulse
+        </h1>
+        <p className="mb-5 text-2xl font-semibold gradient-text md:text-3xl">
+          Your stack. Watched. Filtered. Delivered.
+        </p>
+        <p className="mb-10 max-w-xl text-body-lg text-on-surface-variant">
+          The intelligence layer for technical co-founders. Know what changed in
+          your tools before it costs you money.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center gap-4">
+          <Link
+            href="/setup"
+            className="gradient-btn rounded-full px-8 py-3 text-body-md font-semibold text-white shadow-lg"
           >
-            Documentation
-          </a>
+            Get Started
+          </Link>
+          <Link
+            href="/dashboard"
+            className="text-body-md text-secondary hover:text-primary transition-colors"
+          >
+            View demo dashboard →
+          </Link>
+        </div>
+
+        {/* Feature cards */}
+        <div id="features" className="mt-20 grid gap-6 sm:grid-cols-2 max-w-3xl w-full">
+          {/* Card 1: Real-time Health Matrix */}
+          <div className="glass-card rounded-2xl p-6 text-left">
+            <div className="mb-4 flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary">monitoring</span>
+              <h3 className="text-h3 font-semibold text-on-surface">Real-time Health Matrix</h3>
+            </div>
+            <p className="text-body-sm text-on-surface-variant mb-5">
+              Live signals from every tool in your stack, ranked by business impact.
+            </p>
+            {/* Animated bar chart visualization */}
+            <div className="flex items-end gap-2 h-16">
+              {[60, 85, 45, 90, 70, 55, 80].map((h, i) => (
+                <div
+                  key={i}
+                  className="flex-1 rounded-sm"
+                  style={{
+                    height: `${h}%`,
+                    background: `linear-gradient(to top, #9333ea, #0566d9)`,
+                    opacity: 0.7 + i * 0.04,
+                    animation: `pulse ${1.2 + i * 0.2}s ease-in-out infinite alternate`,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Card 2: Secure Pulse */}
+          <div className="glass-card rounded-2xl p-6 text-left">
+            <div className="mb-4 flex items-center gap-2">
+              <span className="material-symbols-outlined text-tertiary">shield</span>
+              <h3 className="text-h3 font-semibold text-on-surface">Secure Pulse</h3>
+            </div>
+            <p className="text-body-sm text-on-surface-variant mb-5">
+              Security advisories and deprecation alerts filtered for your exact tools.
+            </p>
+            <div className="flex flex-col gap-2">
+              {["Scanning Firebase…", "Checking Stripe APIs…", "Vertex AI — all clear"].map((item, i) => (
+                <div key={i} className="flex items-center gap-2 text-body-sm">
+                  <span
+                    className="material-symbols-outlined text-sm"
+                    style={{ color: i === 2 ? "#4cd7f6" : "#9333ea" }}
+                  >
+                    {i === 2 ? "check_circle" : "radio_button_checked"}
+                  </span>
+                  <span className={i === 2 ? "text-tertiary" : "text-on-surface-variant"}>
+                    {item}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </main>
+
+      {/* Fixed gradient line at bottom */}
+      <div className="fixed bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary-container to-transparent z-50" />
     </div>
   );
 }
